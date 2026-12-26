@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبذة — اختيار الخط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Almarai:wght@400;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f8;--surface:#fff;--text:#0e1b23;--muted:#5c6f7b;--line:#dde7ea;
+  --accent:#0d9488;--accent-soft:#d6f2ee;--shadow:0 10px 30px rgba(11,40,45,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);line-height:1.8;padding:18px 14px 60px;font-family:'Cairo',system-ui,sans-serif}
+.top{max-width:640px;margin:0 auto 18px;text-align:center}
+.top h1{font-size:22px;font-weight:800;margin-bottom:6px}
+.top p{font-size:14px;color:var(--muted)}
+.card{max-width:640px;margin:0 auto 16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px 18px 16px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:#0b6b62;margin-bottom:10px}
+.tag.now{background:#fde7c8;color:#8a5300}
+.name{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.2px;margin-bottom:8px;direction:ltr;text-align:right}
+.sample h2{font-size:26px;font-weight:800;line-height:1.5;margin-bottom:6px}
+.sample .sub{font-size:15px;color:var(--muted);margin-bottom:12px}
+.sample .body{font-size:15px;margin-bottom:14px}
+.sample .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:11px 22px;border-radius:14px}
+.sample .chip{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:5px 12px;font-size:13px;font-weight:700;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>اختار الخط اللي يريحك</h1>
+  <p>نفس الكلام بالظبط، بس بخطوط مختلفة. قولّي رقم اللي عجبك وأنا أطبّقه على الموقع كله.</p>
+</div>
+
+<div class="card">
+  <span class="tag now">الحالي</span>
+  <div class="name">1 · Cairo</div>
+  <div class="sample" style="font-family:'Cairo',sans-serif">
+    <h2>محمد أحمد — أمين مخزن</h2>
+    <div class="sub">مصنع الجيوشي · الزقازيق</div>
+    <div class="body">شغال في إدارة المخازن من 4 سنين. مهتم بالتنظيم والجرد الدقيق، وبحب أتعلم أي حاجة جديدة تخلّي الشغل أسرع.</div>
+    <span class="btn">تواصل معايا</span> <span class="chip">خبرة 4 سنين</span>
+  </div>
+</div>
+
+<div class="card">
+  <span class="tag">بسيط وواضح</span>
+  <div class="name">2 · Tajawal</div>
+  <div class="sample" style="font-family:'Tajawal',sans-serif">
+    <h2>محمد أحمد — أمين مخزن</h2>
+    <div class="sub">مصنع الجيوشي · الزقازيق</div>
+    <div class="body">شغال في إدارة المخازن من 4 سنين. مهتم بالتنظيم والجرد الدقيق، وبحب أتعلم أي حاجة جديدة تخلّي الشغل أسرع.</div>
+    <span class="btn">تواصل معايا</span> <span class="chip">خبرة 4 سنين</span>
+  </div>
+</div>
+
+<div class="card">
+  <span class="tag">نضيف وشيك</span>
+  <div class="name">3 · IBM Plex Sans Arabic</div>
+  <div class="sample" style="font-family:'IBM Plex Sans Arabic',sans-serif">
+    <h2>محمد أحمد — أمين مخزن</h2>
+    <div class="sub">مصنع الجيوشي · الزقازيق</div>
+    <div class="body">شغال في إدارة المخازن من 4 سنين. مهتم بالتنظيم والجرد الدقيق، وبحب أتعلم أي حاجة جديدة تخلّي الشغل أسرع.</div>
+    <span class="btn">تواصل معايا</span> <span class="chip">خبرة 4 سنين</span>
+  </div>
+</div>
+
+<div class="card">
+  <span class="tag">هادي وبسيط</span>
+  <div class="name">4 · Almarai</div>
+  <div class="sample" style="font-family:'Almarai',sans-serif">
+    <h2>محمد أحمد — أمين مخزن</h2>
+    <div class="sub">مصنع الجيوشي · الزقازيق</div>
+    <div class="body">شغال في إدارة المخازن من 4 سنين. مهتم بالتنظيم والجرد الدقيق، وبحب أتعلم أي حاجة جديدة تخلّي الشغل أسرع.</div>
+    <span class="btn">تواصل معايا</span> <span class="chip">خبرة 4 سنين</span>
+  </div>
+</div>
+
+<div class="card">
+  <span class="tag">مريح للعين</span>
+  <div class="name">5 · Readex Pro</div>
+  <div class="sample" style="font-family:'Readex Pro',sans-serif">
+    <h2>محمد أحمد — أمين مخزن</h2>
+    <div class="sub">مصنع الجيوشي · الزقازيق</div>
+    <div class="body">شغال في إدارة المخازن من 4 سنين. مهتم بالتنظيم والجرد الدقيق، وبحب أتعلم أي حاجة جديدة تخلّي الشغل أسرع.</div>
+    <span class="btn">تواصل معايا</span> <span class="chip">خبرة 4 سنين</span>
+  </div>
+</div>
+
+</body>
+</html>
