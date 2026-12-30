@@ -158,6 +158,10 @@ const I18N = {
     "app.loadErrHint": "الصفحة مفتوحة بس البيانات مش وصلت. جرّب تحديث الصفحة، ولو فضلت المشكلة اخرج وادخل تاني.",
     "app.retry": "حدّث الصفحة",
     "app.pane.reports": "البلاغات",
+    "notice.tests": "عندك {n} رأي مستني موافقتك",
+    "notice.reports": "عندك {n} بلاغ محتاج مراجعة",
+    "notice.review": "راجع الآراء",
+    "notice.open": "افتح البلاغات",
     "app.reportsHint": "بلاغات الزوار عن الصفحات. راجعها وقرر تخفي الصفحة أو تتجاهلها.",
     "rep.empty": "مفيش بلاغات مفتوحة.",
     "rep.err": "حصلت مشكلة، جرّب تاني.",
@@ -325,6 +329,10 @@ const I18N = {
     "app.loadErrHint": "The page is open but your data did not arrive. Try refreshing, and if it keeps happening sign out and in again.",
     "app.retry": "Refresh",
     "app.pane.reports": "Reports",
+    "notice.tests": "You have {n} testimonial(s) waiting for approval",
+    "notice.reports": "You have {n} report(s) to review",
+    "notice.review": "Review",
+    "notice.open": "Open reports",
     "app.reportsHint": "Visitor reports about pages. Review and hide the page or dismiss.",
     "rep.empty": "No open reports.",
     "rep.err": "Something went wrong, try again.",
@@ -1218,6 +1226,8 @@ async function loadReports(){
 function renderReports(rows){
   const list = document.getElementById("repList");
   if (!list) return;
+  NOTICE.reports = rows.length;
+  renderNotice();
   if (!rows.length){
     list.innerHTML = '<div class="rep-empty">' + esc(t("rep.empty")) + "</div>";
     return;
@@ -1243,6 +1253,8 @@ function renderReports(rows){
           await API.rpc("resolve_report", { p_id: r.id, p_action: b.getAttribute("data-act") });
           el.remove();
           if (!list.children.length) list.innerHTML = '<div class="rep-empty">' + esc(t("rep.empty")) + "</div>";
+          NOTICE.reports = list.querySelectorAll(".rep-item").length;
+          renderNotice();
         } catch (e){
           if (e && e.message === "not_found"){
             el.remove();
@@ -1255,6 +1267,34 @@ function renderReports(rows){
       });
     });
     list.appendChild(el);
+  });
+}
+
+
+/* ---------- تنبيه أعلى اللوحة: آراء مستنية / بلاغات ---------- */
+const NOTICE = { tests: 0, reports: 0 };
+
+function renderNotice(){
+  const box = document.getElementById("dashNotice");
+  if (!box) return;
+  const parts = [];
+  if (NOTICE.tests > 0){
+    parts.push('<span>' + esc(t("notice.tests").replace("{n}", NOTICE.tests)) + "</span>" +
+      '<button type="button" data-goto="pane-tests">' + esc(t("notice.review")) + "</button>");
+  }
+  if (NOTICE.reports > 0){
+    parts.push('<span>' + esc(t("notice.reports").replace("{n}", NOTICE.reports)) + "</span>" +
+      '<button type="button" data-goto="pane-reports">' + esc(t("notice.open")) + "</button>");
+  }
+  if (!parts.length){ box.classList.add("hidden"); box.innerHTML = ""; return; }
+  box.classList.remove("hidden");
+  box.innerHTML = parts.join("");
+  box.querySelectorAll("button[data-goto]").forEach(function(b){
+    b.addEventListener("click", function(){
+      const id = b.getAttribute("data-goto");
+      const pane = document.getElementById(id);
+      if (pane) pane.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 }
 
@@ -1283,6 +1323,8 @@ async function loadTests(){
 function renderTests(rows){
   const list = document.getElementById("tList");
   if (!list) return;
+  NOTICE.tests = rows.filter(function(r){ return !r.approved; }).length;
+  renderNotice();
   if (!rows.length){
     list.innerHTML = '<div class="rep-empty">' + esc(t("app.noTests")) + "</div>";
     return;

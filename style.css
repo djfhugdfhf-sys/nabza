@@ -349,7 +349,7 @@ html[data-theme="dark"] .guest-avatar{color:#04211f}
   .brand-name{display:inline;font-size:14px}
   .actions{order:2;margin-inline-start:auto;gap:6px}
   .nav{order:3;flex-basis:100%;width:100%;margin-inline-start:0;justify-content:center;gap:2px;padding-bottom:2px}
-  .nav a{padding:7px 12px;font-size:13.5px}
+  .nav a{padding:7px 9px;font-size:13px}
   .icon-btn{width:38px;height:38px;border-radius:12px}
   .lang-btn{padding:0 11px}
   .hero h1{font-size:30px}
@@ -409,3 +409,11 @@ body#dash{padding-bottom:96px}
   border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
 .report-body textarea{min-height:70px;resize:vertical}
 .report-body .form-note{margin:0}
+
+/* ---------- تنبيه أعلى اللوحة ---------- */
+.dash-notice{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;
+  background:var(--accent-soft);border:1px solid var(--line);border-radius:18px;
+  padding:12px 16px;margin-bottom:16px;font-size:14.5px;font-weight:600;color:var(--text)}
+.dash-notice.hidden{display:none}
+.dash-notice button{background:var(--accent);color:#fff;border:0;border-radius:12px;
+  padding:9px 16px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
